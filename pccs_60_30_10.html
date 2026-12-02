@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCCS × 60-30-10 理論配色生成器 | 非設計師專用色彩系統</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+            'card': '0 10px 30px -5px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- 品牌識別圖示 (SVG) -->
+        <div class="w-9 h-9 rounded-none bg-slate-900 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.35" />
+            <path d="M12 3a9 9 0 0 1 9 9" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="square" />
+            <path d="M21 12a9 9 0 0 1-9 9" stroke="#f472b6" stroke-width="2.5" stroke-linecap="square" />
+            <circle cx="12" cy="12" r="3" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">PCCS × 60-30-10 理論配色生成器</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-none text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+              色彩學防呆系統
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden md:block">將日本色研體系 (PCCS) 與黃金面積法則轉化為零失誤視覺方案</p>
+        </div>
+      </div>
+
+      <!-- 頂部快捷功能 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="randomPresetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-none text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition shadow-2xs cursor-pointer">
+          <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>靈感隨機組合</span>
+        </button>
+        <button id="copyAllCssBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 transition shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>複製全套色票 / CSS</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主工作區：由上往下單欄線性引導流程 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="space-y-6">
+
+      <!-- ==================== 步驟一：選擇一個主色 (Base Hue) ==================== -->
+      <section class="bg-white rounded-none p-5 sm:p-6 border border-slate-200/90 border-l-4 border-l-indigo-600 shadow-soft">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-none bg-indigo-600 text-white text-xs sm:text-sm font-extrabold tracking-wider">STEP 1</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 tracking-tight">選擇一個主色 (Base Hue)</h2>
+          </div>
+          <span id="hueReadout" class="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-none bg-indigo-50 text-indigo-700 border border-indigo-200">215° 藍</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+          挑選代表品牌或主題的基礎色相，系統會自動校準明度與彩度，避免刺眼失衡。
+        </p>
+
+        <!-- PCCS 10 大基礎色相快捷鈕（圓形色票） -->
+        <div id="pccsHueGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-4">
+          <!-- 由 JS 動態生成 10 個標準色相按鈕 -->
+        </div>
+
+        <!-- 色相滑桿與自訂取色器 -->
+        <div class="pt-3.5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-7">
+            <div class="flex justify-between text-xs text-slate-500 mb-1.5">
+              <span>微調色相環角度 (0° - 360°)</span>
+              <span id="hueSliderVal" class="font-mono font-medium text-slate-700">215°</span>
+            </div>
+            <input id="hueSlider" type="range" min="0" max="360" value="215"
+              class="w-full h-2.5 rounded-none appearance-none cursor-pointer border border-slate-200"
+              style="background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);" />
+          </div>
+
+          <div class="md:col-span-5 flex items-center justify-between bg-slate-50 p-2.5 rounded-none border border-slate-200/70 gap-2">
+            <label for="hueOrHexInput" class="text-xs font-medium text-slate-700 shrink-0 cursor-pointer">
+              HEX 或色相角：
+            </label>
+            <div class="flex items-center gap-2">
+              <div class="relative">
+                <input id="hueOrHexInput" type="text" value="#2563EB" maxlength="7" placeholder="#2563EB 或 215°"
+                  class="w-28 px-2.5 py-1 text-xs font-mono font-semibold text-slate-800 bg-white border border-slate-300 rounded-none uppercase focus:outline-none focus:border-slate-900 transition"
+                  title="可直接貼上 HEX 色碼 (如 #2563EB) 或輸入 0-360 的色相角度" />
+                <span id="inputFormatHint" class="hidden absolute -bottom-5 right-0 text-[10px] font-medium text-rose-600 whitespace-nowrap">
+                  請輸入有效 HEX 或 0-360°
+                </span>
+              </div>
+              <input id="customColorPicker" type="color" value="#2563eb"
+                class="w-8 h-8 rounded-none border border-slate-300 cursor-pointer bg-transparent p-0.5 shrink-0" title="點此選擇任意顏色以提取色相" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 步驟二：選擇視覺氛圍 (隱藏式 PCCS 調性選單) ==================== -->
+      <section class="bg-white rounded-none p-5 sm:p-6 border border-slate-200/90 border-l-4 border-l-indigo-600 shadow-soft">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-none bg-indigo-600 text-white text-xs sm:text-sm font-extrabold tracking-wider">STEP 2</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 tracking-tight">選擇視覺氛圍</h2>
+          </div>
+
+          <!-- 隱藏式 PCCS 調性代號開關 -->
+          <button id="togglePccsToneInfoBtn" type="button" aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-none text-xs font-medium text-indigo-700 bg-indigo-50/70 border border-indigo-200 hover:bg-indigo-100 hover:text-indigo-950 transition cursor-pointer">
+            <span id="toneBadge" class="font-mono text-[11px] text-indigo-800 font-bold hidden">dp / d 調</span>
+            <span id="toggleToneLabel">查看 PCCS 色彩調性</span>
+            <svg id="toggleToneChevron" class="w-3.5 h-3.5 text-indigo-500 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="square" stroke-linejoin="miter" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="toneButtonsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <!-- 由 JS 動態生成 5 種氛圍選項（調性代號與說明預設隱藏，點擊上方按鈕展開） -->
+        </div>
+      </section>
+
+      <!-- ==================== 步驟三：選擇配色調和公式 (小字說明改為下拉式選單) ==================== -->
+      <section class="bg-white rounded-none p-5 sm:p-6 border border-slate-200/90 border-l-4 border-l-indigo-600 shadow-soft">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-none bg-indigo-600 text-white text-xs sm:text-sm font-extrabold tracking-wider">STEP 3</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 tracking-tight">選擇配色調和公式</h2>
+          </div>
+
+          <!-- 下拉式說明切換鈕 -->
+          <button id="toggleHarmonyDescBtn" type="button" aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-none text-xs font-medium text-indigo-700 bg-indigo-50/70 border border-indigo-200 hover:bg-indigo-100 hover:text-indigo-950 transition cursor-pointer">
+            <span id="toggleHarmonyLabel">展開公式說明</span>
+            <svg id="toggleHarmonyChevron" class="w-3.5 h-3.5 text-indigo-500 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="square" stroke-linejoin="miter" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="harmonyButtonsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <!-- 由 JS 動態生成 4 種調和公式 -->
+        </div>
+
+        <!-- 下拉展開的調和公式詳細說明區 -->
+        <div id="harmonyDropdownDrawer" class="hidden mt-3 p-3.5 bg-slate-50 border border-slate-200/80 text-xs text-slate-600 space-y-1.5">
+          <div class="font-bold text-slate-800 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 bg-slate-900 inline-block"></span>
+            <span id="harmonyDrawerTitle">重點突出（補色分割） · 180° ± 30°</span>
+          </div>
+          <p id="harmonyDrawerDesc" class="leading-relaxed text-slate-600">
+            主色與輔色相近，強調色取對面兩側，既有對比又不刺眼（最推薦）
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== 產出結果 1：60-30-10 角色色票系統與比例視覺條 ==================== -->
+      <section class="bg-white rounded-none p-5 sm:p-6 border border-slate-200/80 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span>60-30-10 黃金比例色票系統</span>
+              <span class="text-xs font-normal text-slate-500">(點擊任一色票卡片即可複製 HEX 色碼)</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-none bg-emerald-50 text-emerald-700 font-medium border border-emerald-200/80">
+              <span class="w-1.5 h-1.5 rounded-none bg-emerald-500"></span>
+              WCAG 2.1 對比度已自動檢核
+            </span>
+          </div>
+        </div>
+
+        <!-- 視覺化 60-30-10 比例長條圖 -->
+        <div class="mb-5">
+          <div class="h-8 w-full rounded-none overflow-hidden flex shadow-inner border border-slate-200/80 p-0.5 bg-slate-100 gap-1">
+            <div id="ratioBarBase" class="h-full rounded-none transition-all duration-300 flex items-center px-3 text-xs font-bold truncate" style="width: 60%;">
+              60% 背景基底 (Base)
+            </div>
+            <div id="ratioBarSecondary" class="h-full rounded-none transition-all duration-300 flex items-center justify-center px-2 text-xs font-bold truncate" style="width: 30%;">
+              30% 輔助區塊
+            </div>
+            <div id="ratioBarAccent" class="h-full rounded-none transition-all duration-300 flex items-center justify-center px-1.5 text-xs font-bold truncate" style="width: 10%;">
+              10%
+            </div>
+          </div>
+        </div>
+
+        <!-- 五張角色色票卡片 (60% Base, 30% Secondary, 10% Accent, Primary Text, Muted Text) -->
+        <div id="swatchCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- 由 JS 動態生成 5 張詳細色票卡片 -->
+        </div>
+      </section>
+
+      <!-- ==================== 產出結果 2：雙場景即時擬真預覽畫布 (含 60% 背景基底明暗切換) ==================== -->
+      <section class="bg-white rounded-none p-5 sm:p-6 border border-slate-200/80 shadow-soft">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">真實排版場景即時套色預覽</h2>
+            <p class="text-xs text-slate-500 mt-0.5">直接切換淺底或深底，觀察實際版面面積佔比下的視覺層次</p>
+          </div>
+
+          <!-- 控制列：60% 背景基底明暗切換 + 視圖切換按鈕 -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- 60% 背景基底明暗切換 -->
+            <div class="inline-flex p-1 bg-slate-100 rounded-none border border-slate-200/70" title="切換 60% 主背景為淺色或深色">
+              <button id="lightBaseBtn" type="button" class="px-2.5 py-1.5 rounded-none text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer bg-white text-slate-900 shadow-2xs">
+                <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                </svg>
+                <span>60% 淺色基底</span>
+              </button>
+              <button id="darkBaseBtn" type="button" class="px-2.5 py-1.5 rounded-none text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900">
+                <svg class="w-3.5 h-3.5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                </svg>
+                <span>60% 深色基底</span>
+              </button>
+            </div>
+
+            <!-- 視圖切換按鈕 -->
+            <div class="inline-flex p-1 bg-slate-100 rounded-none border border-slate-200/70">
+              <button id="viewBothBtn" type="button" class="px-2.5 py-1.5 rounded-none text-xs font-semibold transition cursor-pointer bg-white text-slate-900 shadow-2xs">
+                雙場景並排
+              </button>
+              <button id="viewSlideBtn" type="button" class="px-2.5 py-1.5 rounded-none text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                商業簡報 (16:9)
+              </button>
+              <button id="viewPosterBtn" type="button" class="px-2.5 py-1.5 rounded-none text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                活動海報
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 預覽容器 -->
+        <div id="previewContainer" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+
+          <!-- ===== 預覽 A：商業簡報投影片 (16:9 Slide Mockup) ===== -->
+          <div id="slidePreviewWrapper" class="xl:col-span-7 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-none bg-indigo-500"></span>
+                場景 A：商業簡報投影片 (16:9 Slide)
+              </span>
+              <span class="text-[11px] text-slate-400">60% 畫布底色 · 30% 數據卡片 · 10% 重點標籤</span>
+            </div>
+
+            <!-- 簡報畫布本體 -->
+            <div id="slideCanvas" class="flex-1 rounded-none p-6 sm:p-7 border border-slate-200/90 shadow-card transition-colors duration-300 flex flex-col justify-between min-h-[340px] relative overflow-hidden">
+              <!-- 背景裝飾幾何線條 -->
+              <div id="slideDecorCircle" class="absolute -right-12 -top-12 w-44 h-44 rounded-none opacity-15 pointer-events-none transition-colors duration-300"></div>
+
+              <!-- 簡報頂部頁眉與標籤 -->
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span id="slideBadge" class="inline-flex items-center px-2.5 py-1 rounded-none text-[11px] font-bold tracking-wide uppercase transition-colors duration-300">
+                    Q4 STRATEGY REPORT
+                  </span>
+                  <span id="slidePageNum" class="text-xs font-mono opacity-75">04 / 12</span>
+                </div>
+                <h3 id="slideTitle" class="text-xl sm:text-2xl font-bold tracking-tight leading-snug mb-1.5 transition-colors duration-300">
+                  品牌體驗升級與市場增長策略
+                </h3>
+                <p id="slideSubtitle" class="text-xs sm:text-sm leading-relaxed transition-colors duration-300">
+                  透過結構化色彩識別系統，提升跨媒介視覺一致性與受眾記憶度。
+                </p>
+              </div>
+
+              <!-- 簡報中間 30% 輔助區塊：數據摘要卡片 + 視覺化長條圖 -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 my-5 relative z-10">
+                <!-- 左側數據指標卡 (30% Secondary Surface) -->
+                <div id="slideCard1" class="sm:col-span-5 rounded-none p-4 transition-colors duration-300 flex flex-col justify-between">
+                  <div>
+                    <div id="slideCard1Label" class="text-xs font-medium opacity-80 mb-1">品牌識別度提升</div>
+                    <div id="slideCard1Value" class="text-2xl sm:text-3xl font-extrabold tracking-tight">+42.8%</div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-current/10 flex items-center justify-between text-[11px]">
+                    <span>較上季基準成長</span>
+                    <span id="slideAccentPill" class="px-2 py-0.5 rounded-none font-bold">目標達成</span>
+                  </div>
+                </div>
+
+                <!-- 右側簡易趨勢圖表卡 (30% Secondary Surface) -->
+                <div id="slideCard2" class="sm:col-span-7 rounded-none p-4 transition-colors duration-300 flex flex-col justify-between">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold">各季度轉換率趨勢</span>
+                    <span class="text-[11px] opacity-75">單位：%</span>
+                  </div>
+                  <!-- 動態長條圖 -->
+                  <div class="flex items-end justify-between gap-2.5 h-20 pt-2 px-1">
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <div id="bar1" class="w-full rounded-none transition-all duration-300" style="height: 45%;"></div>
+                      <span class="text-[10px] opacity-75 font-mono">Q1</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <div id="bar2" class="w-full rounded-none transition-all duration-300" style="height: 62%;"></div>
+                      <span class="text-[10px] opacity-75 font-mono">Q2</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <div id="bar3" class="w-full rounded-none transition-all duration-300" style="height: 74%;"></div>
+                      <span class="text-[10px] opacity-75 font-mono">Q3</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <!-- Q4 使用 10% 強調色突顯核心數據 -->
+                      <div id="bar4" class="w-full rounded-none transition-all duration-300 relative" style="height: 96%;"></div>
+                      <span class="text-[10px] font-bold font-mono">Q4</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 簡報底部重點結論與行動呼籲 -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-current/10 relative z-10">
+                <div class="flex items-center gap-2 text-xs">
+                  <span id="slideDot" class="w-2.5 h-2.5 rounded-none inline-block"></span>
+                  <span id="slideFooterText" class="font-medium">建議結論：全面導入標準化色調規範</span>
+                </div>
+                <span id="slideCtaBtn" class="px-3.5 py-1.5 rounded-none text-xs font-bold shadow-xs transition-colors duration-300">
+                  查看完整提案 →
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 預覽 B：行銷活動海報 (Poster / Social Graphic Mockup) ===== -->
+          <div id="posterPreviewWrapper" class="xl:col-span-5 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-none bg-rose-500"></span>
+                場景 B：行銷活動海報 (Poster)
+              </span>
+              <span class="text-[11px] text-slate-400">視覺焦點與動線測試</span>
+            </div>
+
+            <!-- 海報畫布本體 -->
+            <div id="posterCanvas" class="flex-1 rounded-none p-6 border border-slate-200/90 shadow-card transition-colors duration-300 flex flex-col justify-between min-h-[340px] relative overflow-hidden">
+              <!-- 頂部日期與系列標籤 -->
+              <div class="flex items-center justify-between relative z-10">
+                <span id="posterDateBadge" class="px-2.5 py-1 rounded-none text-[11px] font-bold tracking-wider transition-colors duration-300">
+                  2026 · AUTUMN DESIGN
+                </span>
+                <span id="posterEdition" class="text-xs font-mono font-semibold opacity-80">VOL.08</span>
+              </div>
+
+              <!-- 中央幾何視覺主體 (30% 輔色塊 + 10% 強調色焦點) -->
+              <div class="my-4 relative flex items-center justify-center py-4">
+                <!-- 30% 輔助色大幾何方塊 -->
+                <div id="posterGeoMain" class="w-36 h-36 rounded-none rotate-6 transition-all duration-300 flex items-center justify-center shadow-sm">
+                  <!-- 內部線條裝飾 -->
+                  <div class="w-24 h-24 rounded-none border-2 border-current/20 -rotate-12 flex items-center justify-center">
+                    <span id="posterGeoText" class="text-xs font-bold tracking-widest uppercase rotate-6">COLOR LAB</span>
+                  </div>
+                </div>
+                <!-- 10% 強調色懸浮焦點徽章 -->
+                <div id="posterGeoAccent" class="w-14 h-14 rounded-none flex items-center justify-center text-center text-[11px] font-extrabold leading-tight shadow-md -ml-6 -mt-16 z-10 transition-colors duration-300">
+                  限量<br>席次
+                </div>
+              </div>
+
+              <!-- 海報底部核心標語與資訊區塊 -->
+              <div class="relative z-10 space-y-3">
+                <div>
+                  <h4 id="posterHeadline" class="text-xl font-extrabold tracking-tight leading-tight">
+                    感性與理性的色彩對話
+                  </h4>
+                  <p id="posterSubline" class="text-xs mt-1 leading-relaxed opacity-85">
+                    從 PCCS 色調體系出發，掌握直覺又精準的視覺溝通法則。
+                  </p>
+                </div>
+
+                <!-- 底部資訊欄與 CTA -->
+                <div id="posterFooterBox" class="rounded-none p-3 flex items-center justify-between gap-2 transition-colors duration-300">
+                  <div class="text-[11px] leading-tight">
+                    <div class="font-bold">台北文創設計中心</div>
+                    <div class="opacity-75 mt-0.5">11.28 (六) 14:00 - 17:00</div>
+                  </div>
+                  <span id="posterCta" class="px-3 py-1.5 rounded-none text-xs font-bold shrink-0 shadow-2xs transition-colors duration-300">
+                    立即報名
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== 產出結果 3：Adobe Color 風格色彩對比度檢查器 ==================== -->
+      <section class="bg-white rounded-none p-5 sm:p-6 border border-slate-200/80 border-l-4 border-l-amber-600 shadow-soft">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">色彩對比度檢查器</h2>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-none bg-amber-50 text-amber-800 border border-amber-200/80">
+                Adobe Color 風格清晰度檢測
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">檢測文字與背景的清晰可讀性，確保簡報投影與網頁閱讀不費力</p>
+          </div>
+
+          <!-- 快捷連動預設組合按鈕 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-checker-preset="base-primary" class="checker-preset-btn px-2.5 py-1 rounded-none text-xs font-medium border transition cursor-pointer">
+              60%基底 × 主字
+            </button>
+            <button type="button" data-checker-preset="base-muted" class="checker-preset-btn px-2.5 py-1 rounded-none text-xs font-medium border transition cursor-pointer">
+              60%基底 × 次字
+            </button>
+            <button type="button" data-checker-preset="sec-text" class="checker-preset-btn px-2.5 py-1 rounded-none text-xs font-medium border transition cursor-pointer">
+              30%輔色 × 卡片字
+            </button>
+            <button type="button" data-checker-preset="acc-text" class="checker-preset-btn px-2.5 py-1 rounded-none text-xs font-medium border transition cursor-pointer">
+              10%強調 × 按鈕字
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- 左側：前景/背景色控制與等級判讀 -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+            <!-- 前景色與背景色輸入器 -->
+            <div class="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center bg-amber-50/40 p-3.5 rounded-none border border-amber-200/70">
+              <!-- 文字顏色 (Foreground) -->
+              <div class="sm:col-span-5">
+                <label for="checkerFgHex" class="block text-[11px] font-semibold text-slate-700 mb-1">文字顏色 (前景)</label>
+                <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-none border border-amber-200">
+                  <input id="checkerFgPicker" type="color" value="#0f172a" class="w-7 h-7 rounded-none border border-slate-200 cursor-pointer shrink-0 p-0" />
+                  <input id="checkerFgHex" type="text" value="#0F172A" maxlength="7" class="w-full text-xs font-mono font-bold text-slate-800 uppercase focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- 互換按鈕 -->
+              <div class="sm:col-span-1 flex justify-center pt-4">
+                <button id="swapCheckerColorsBtn" type="button" title="對調文字色與背景色"
+                  class="p-1.5 rounded-none bg-white border border-amber-300 text-amber-800 hover:text-amber-950 hover:bg-amber-50 transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="square" stroke-linejoin="miter" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- 背景顏色 (Background) -->
+              <div class="sm:col-span-5">
+                <label for="checkerBgHex" class="block text-[11px] font-semibold text-slate-700 mb-1">背景顏色 (底色)</label>
+                <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-none border border-amber-200">
+                  <input id="checkerBgPicker" type="color" value="#f3f5f8" class="w-7 h-7 rounded-none border border-slate-200 cursor-pointer shrink-0 p-0" />
+                  <input id="checkerBgHex" type="text" value="#F3F5F8" maxlength="7" class="w-full text-xs font-mono font-bold text-slate-800 uppercase focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 對比度總分與三項細項等級 -->
+            <div class="p-4 rounded-none border border-amber-200/70 bg-amber-50/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-600 block">文字與背景對比度比值</span>
+                  <div class="flex items-baseline gap-2 mt-0.5">
+                    <span id="checkerRatioScore" class="text-3xl font-extrabold font-mono text-slate-900">15.42 : 1</span>
+                    <span id="checkerOverallBadge" class="px-2 py-0.5 rounded-none text-xs font-bold bg-emerald-100 text-emerald-800">極佳 (AAA)</span>
+                  </div>
+                </div>
+
+                <!-- 對比不足時顯示的一鍵自動修正按鈕 -->
+                <button id="autoFixContrastBtn" type="button"
+                  class="hidden px-3 py-1.5 rounded-none text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-2xs transition cursor-pointer">
+                  一鍵修正文字明度
+                </button>
+              </div>
+
+              <!-- 三大檢測標準列 -->
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-amber-200/70 text-xs">
+                <div class="bg-white p-2.5 rounded-none border border-amber-200/60">
+                  <div class="text-[11px] text-slate-500 mb-1">一般內文 (14px)</div>
+                  <div id="wcagNormalStatus" class="font-bold text-emerald-700">✓ AAA 通過</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-none border border-amber-200/60">
+                  <div class="text-[11px] text-slate-500 mb-1">大型標題 (18px+)</div>
+                  <div id="wcagLargeStatus" class="font-bold text-emerald-700">✓ AAA 通過</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-none border border-amber-200/60">
+                  <div class="text-[11px] text-slate-500 mb-1">圖形與邊框元件</div>
+                  <div id="wcagUiStatus" class="font-bold text-emerald-700">✓ AA 通過</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：繁體中文實戰字級可讀性測試畫布 -->
+          <div id="checkerPreviewBox" class="lg:col-span-6 rounded-none p-5 border border-slate-300 flex flex-col justify-between transition-colors duration-200"
+               style="background-color: #F3F5F8; color: #0F172A;">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs opacity-80 border-b border-current/15 pb-2">
+                <span class="font-bold tracking-wide">實際閱讀清晰度模擬畫布</span>
+                <span class="font-mono">AA ≥ 4.5:1 / AAA ≥ 7.0:1</span>
+              </div>
+
+              <div>
+                <div class="text-[11px] opacity-75 mb-0.5">大型標題範例（22px 粗體 · 最低需求 3.0:1）</div>
+                <h4 class="text-[22px] font-bold leading-snug tracking-tight">
+                  好的色彩系統讓資訊一目了然
+                </h4>
+              </div>
+
+              <div>
+                <div class="text-[11px] opacity-75 mb-0.5">一般內文範例（14px 標準字重 · 最低需求 4.5:1）</div>
+                <p class="text-[14px] leading-relaxed">
+                  當文字與背景的相對亮度差達到 WCAG AA 標準以上時，即使在會議室投影機或戶外手機螢幕上，觀眾也能輕鬆閱讀每一行重點數據，不會產生視覺疲勞。
+                </p>
+              </div>
+            </div>
+
+            <!-- 線框圖示與按鈕元件對比測試 -->
+            <div class="pt-3 mt-4 border-t border-current/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-none border border-current font-semibold">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7" />
+                  </svg>
+                  圖示與線框測試 (≥ 3.0:1)
+                </span>
+              </div>
+              <span id="checkerPreviewCodes" class="font-mono text-[11px] opacity-80">#0F172A on #F3F5F8</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 產出結果 4：色彩學理論小百科 ==================== -->
+      <section class="bg-white rounded-none border border-slate-200/80 shadow-soft overflow-hidden">
+        <button id="theoryToggleBtn" type="button" class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50/80 transition cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-none bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="square" stroke-linejoin="miter" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">理論小百科：為什麼這組配色會協調好看？</h3>
+              <p id="theorySummaryLine" class="text-xs text-slate-500 mt-0.5">解析當前 PCCS 色調與 60-30-10 面積比例的運作原理</p>
+            </div>
+          </div>
+          <svg id="theoryChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="theoryContent" class="px-5 sm:px-6 pb-5 pt-1 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200/60">
+              <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-none bg-blue-500"></span>
+                <span>1. PCCS 色調統一律</span>
+              </div>
+              <p id="theoryToneExplain" class="text-xs text-slate-600 leading-relaxed">
+                目前鎖定在「專業穩重 (Deep / Dull)」色調區間。系統將主色與輔色的彩度與明度收斂在相近的視覺重量上，避免出現「一個顏色太刺眼、另一個顏色太粉嫩」的失衡感。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200/60">
+              <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-none bg-purple-500"></span>
+                <span>2. 色相環幾何調和</span>
+              </div>
+              <p id="theoryHarmonyExplain" class="text-xs text-slate-600 leading-relaxed">
+                採用「重點突出（補色分割）」公式，在主色對面 180° 兩側 ±30° 尋找強調色。這樣既有互補色的吸睛張力，又比直接正對面互補色更柔和高級。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200/60">
+              <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-none bg-emerald-500"></span>
+                <span>3. 60-30-10 與對比防呆</span>
+              </div>
+              <p id="theoryRatioExplain" class="text-xs text-slate-600 leading-relaxed">
+                60% 背景色刻意降低彩度以提供呼吸空間；30% 輔色建立資訊卡片區塊；最鮮明的顏色僅保留給 10% 強調色，並透過 WCAG 2.1 相對亮度公式確保文字清晰可讀。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 浮動 Toast 複製成功通知 -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-none shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">已複製色碼 #2563EB！</span>
+    </div>
+  </div>
+
+  <!-- 核心色彩學演算法與互動邏輯 -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. 色彩學資料模型：PCCS 基礎色相、PCCS 色調參數映射表、調和公式
+     * =========================================================================
+     */
+
+    // PCCS 10 大關鍵色相快捷定義 (0 - 360°)
+    const PCCS_HUES = [
+      { name: '紅', code: '2:R', hue: 355, preview: '#e11d48' },
+      { name: '橙', code: '5:O', hue: 24,  preview: '#ea580c' },
+      { name: '黃', code: '8:Y', hue: 46,  preview: '#eab308' },
+      { name: '黃綠', code: '10:YG', hue: 82, preview: '#65a30d' },
+      { name: '綠', code: '12:G', hue: 145, preview: '#059669' },
+      { name: '藍綠', code: '15:BG', hue: 176, preview: '#0d9488' },
+      { name: '藍', code: '18:B', hue: 215, preview: '#2563eb' },
+      { name: '藍紫', code: '20:V', hue: 248, preview: '#4f46e5' },
+      { name: '紫', code: '22:P', hue: 276, preview: '#7c3aed' },
+      { name: '紫紅', code: '24:RP', hue: 326, preview: '#db2777' }
+    ];
+
+    // PCCS 5 種情境氛圍映射表
+    const PCCS_TONES = [
+      {
+        id: 'professional',
+        name: '專業穩重',
+        pccsCode: 'dp / d 調 (Deep / Dull)',
+        desc: '中低明度、中低彩度，沉著可信，適合商業提案與科技簡報',
+        lightMode: { baseS: 16, baseL: 96, secS: 38, secL: 86, accS: 68, accL: 38 },
+        darkMode:  { baseS: 24, baseL: 13, secS: 28, secL: 21, accS: 72, accL: 58 },
+        theoryNote: '目前鎖定「專業穩重 (Deep / Dull)」色調區間。適度抑制彩度並保留紮實的明度層次，能傳遞理性、客觀且值得信賴的商業形象。'
+      },
+      {
+        id: 'gentle',
+        name: '柔和親和',
+        pccsCode: 'sf / lt 調 (Soft / Light)',
+        desc: '中高明度、中低彩度，溫暖無壓迫感，適合品牌形象與生活風格',
+        lightMode: { baseS: 28, baseL: 97, secS: 46, secL: 88, accS: 65, accL: 46 },
+        darkMode:  { baseS: 20, baseL: 16, secS: 26, secL: 24, accS: 68, accL: 66 },
+        theoryNote: '目前鎖定「柔和親和 (Soft / Light)」色調區間。在色彩中加入柔和的明度緩衝，消除尖銳對比，讓受眾產生友善、舒適與療癒的心理感受。'
+      },
+      {
+        id: 'energetic',
+        name: '活力吸睛',
+        pccsCode: 'b / v 調 (Bright / Vivid)',
+        desc: '高彩度與明亮對比，具備強烈視覺張力，適合活動海報與促銷視覺',
+        lightMode: { baseS: 22, baseL: 97, secS: 75, secL: 87, accS: 88, accL: 48 },
+        darkMode:  { baseS: 28, baseL: 11, secS: 45, secL: 20, accS: 90, accL: 56 },
+        theoryNote: '目前鎖定「活力吸睛 (Bright / Vivid)」色調區間。系統將高純度色彩精準限制在 10% 強調色與局部視覺焦點，並以 60% 乾淨基底平衡視覺疲勞。'
+      },
+      {
+        id: 'minimal',
+        name: '極簡高級',
+        pccsCode: 'ltg / g 調 (Light Grayish)',
+        desc: '低彩度莫蘭迪高級灰質感，內斂優雅，適合設計展覽與精品簡報',
+        lightMode: { baseS: 10, baseL: 96, secS: 18, secL: 88, accS: 34, accL: 36 },
+        darkMode:  { baseS: 12, baseL: 14, secS: 16, secL: 22, accS: 36, accL: 64 },
+        theoryNote: '目前鎖定「極簡高級 (Light Grayish / Grayish)」色調區間。低彩度灰色調能大幅降低視覺噪音，突顯排版留白與文字內容本身的質感。'
+      },
+      {
+        id: 'classic',
+        name: '沉穩古典',
+        pccsCode: 'dk / dkg 調 (Dark / Dark Grayish)',
+        desc: '深邃低明度基底搭配高明度文字，莊重典雅，適合深色簡報與晚宴海報',
+        lightMode: { baseS: 14, baseL: 94, secS: 26, secL: 82, accS: 56, accL: 30 },
+        darkMode:  { baseS: 26, baseL: 10, secS: 32, secL: 18, accS: 64, accL: 60 },
+        theoryNote: '目前鎖定「沉穩古典 (Dark / Dark Grayish)」色調區間。透過低明度重色營造劇場般的聚光燈效果，讓高亮度的標題與重點數據自然浮現。'
+      }
+    ];
+
+    // 4 種色相環幾何調和公式
+    const HARMONY_RULES = [
+      {
+        id: 'split-comp',
+        name: '重點突出（補色分割）',
+        formula: '180° ± 30°',
+        desc: '主色與輔色相近，強調色取對面兩側，既有對比又不刺眼（最推薦）',
+        getAngles: (h) => ({ baseH: h, secH: (h + 18) % 360, accH: (h + 155) % 360 }),
+        theoryNote: '採用「補色分割 (Split-Complementary)」公式：在主色對面 180° 兩側取強調色。兼具互補色的焦點吸睛力，同時避免正補色直接相撞的視覺震動。'
+      },
+      {
+        id: 'analogous',
+        name: '穩重安全（類似色）',
+        formula: '± 30°',
+        desc: '色相環相鄰角度，層次流暢自然，適合多圖表商業簡報',
+        getAngles: (h) => ({ baseH: h, secH: (h + 24) % 360, accH: (h + 330) % 360 }),
+        theoryNote: '採用「類似色 (Analogous)」公式：所有色彩皆位於色相環 60° 扇形區間內，色彩過渡自然和諧，幾乎不會產生視覺衝突。'
+      },
+      {
+        id: 'triad',
+        name: '活潑多元（三等分）',
+        formula: '120° 等距',
+        desc: '色相環均分三點，豐富且具節奏感，適合多元主題與創意海報',
+        getAngles: (h) => ({ baseH: h, secH: (h + 120) % 360, accH: (h + 240) % 360 }),
+        theoryNote: '採用「三等分 (Triad)」公式：在色相環上每隔 120° 取色，形成穩固的等邊三角形結構；配合 60-30-10 面積控制，讓多色依然井然有序。'
+      },
+      {
+        id: 'monochromatic',
+        name: '單色層次（同色相）',
+        formula: '0° 同色相',
+        desc: '單一色相透過明度與彩度拉開層次，極致統一且具現代感',
+        getAngles: (h) => ({ baseH: h, secH: h, accH: h }),
+        theoryNote: '採用「同色相不同色調 (Tone-on-Tone)」公式：完全統一色相角度，純粹依靠明度差與彩度差建立前後景層次，呈現高度專業與純粹感。'
+      }
+    ];
+
+    // 應用程式全域狀態
+    const state = {
+      hue: 215,
+      toneId: 'professional',
+      harmonyId: 'split-comp',
+      isDarkBase: false,
+      showPccsToneDetails: false,
+      showHarmonyDetails: false,
+      previewMode: 'both',
+      checkerPreset: 'base-primary',
+      checkerFg: '#0F172A',
+      checkerBg: '#F3F5F8'
+    };
+
+    /**
+     * =========================================================================
+     * 2. 色彩數學引擎：HSL/RGB/HEX 轉換與 WCAG 2.1 相對亮度演算
+     * =========================================================================
+     */
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s = Math.max(0, Math.min(100, s)) / 100;
+      l = Math.max(0, Math.min(100, l)) / 100;
+
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r1 = 0, g1 = 0, b1 = 0;
+
+      if (h < 60) { r1 = c; g1 = x; b1 = 0; }
+      else if (h < 120) { r1 = x; g1 = c; b1 = 0; }
+      else if (h < 180) { r1 = 0; g1 = c; b1 = x; }
+      else if (h < 240) { r1 = 0; g1 = x; b1 = c; }
+      else if (h < 300) { r1 = x; g1 = 0; b1 = c; }
+      else { r1 = c; g1 = 0; b1 = x; }
+
+      return {
+        r: Math.round((r1 + m) * 255),
+        g: Math.round((g1 + m) * 255),
+        b: Math.round((b1 + m) * 255)
+      };
+    }
+
+    function hslToHex(h, s, l) {
+      const { r, g, b } = hslToRgb(h, s, l);
+      const toHex = (n) => n.toString(16).padStart(2, '0').toUpperCase();
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '').trim();
+      if (!/^[0-9A-Fa-f]{6}$/.test(clean)) return null;
+      return {
+        r: parseInt(clean.substring(0, 2), 16),
+        g: parseInt(clean.substring(2, 4), 16),
+        b: parseInt(clean.substring(4, 6), 16)
+      };
+    }
+
+    function hexToHue(hex) {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return 215;
+      const r = rgb.r / 255;
+      const g = rgb.g / 255;
+      const b = rgb.b / 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const d = max - min;
+      if (d === 0) return 0;
+      let h = 0;
+      if (max === r) h = ((g - b) / d) % 6;
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h = Math.round(h * 60);
+      return (h + 360) % 360;
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    // WCAG 2.1 相對亮度計算
+    function getRelativeLuminance(hex) {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return 0;
+      const [rs, gs, bs] = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map((c) =>
+        c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+      );
+      return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+    }
+
+    // 計算兩色 WCAG 對比度 (1 : 1 ~ 21 : 1)
+    function getContrastRatio(hex1, hex2) {
+      const l1 = getRelativeLuminance(hex1);
+      const l2 = getRelativeLuminance(hex2);
+      const lighter = Math.max(l1, l2);
+      const darker = Math.min(l1, l2);
+      return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    // 自動為任意背景色尋找高可讀性的前景色
+    function getAccessibleTextOn(bgHex, hueHint = 215, preferMuted = false) {
+      const bgLum = getRelativeLuminance(bgHex);
+      const isDarkBg = bgLum < 0.35;
+
+      if (isDarkBg) {
+        return preferMuted
+          ? hslToHex(hueHint, 14, 76)
+          : hslToHex(hueHint, 12, 96);
+      } else {
+        return preferMuted
+          ? hslToHex(hueHint, 16, 36)
+          : hslToHex(hueHint, 22, 13);
+      }
+    }
+
+    function getHueName(hue) {
+      let closest = PCCS_HUES[0];
+      let minDiff = 360;
+      for (const item of PCCS_HUES) {
+        const diff = Math.min(Math.abs(hue - item.hue), 360 - Math.abs(hue - item.hue));
+        if (diff < minDiff) {
+          minDiff = diff;
+          closest = item;
+        }
+      }
+      return `${hue}° ${closest.name}`;
+    }
+
+    // 計算整套 60-30-10 色票系統
+    function computeColorSystem() {
+      const tone = PCCS_TONES.find((t) => t.id === state.toneId) || PCCS_TONES[0];
+      const harmony = HARMONY_RULES.find((r) => r.id === state.harmonyId) || HARMONY_RULES[0];
+      const angles = harmony.getAngles(state.hue);
+      const profile = state.isDarkBase ? tone.darkMode : tone.lightMode;
+
+      const baseHex = hslToHex(angles.baseH, profile.baseS, profile.baseL);
+      const secHex = hslToHex(angles.secH, profile.secS, profile.secL);
+      const accHex = hslToHex(angles.accH, profile.accS, profile.accL);
+
+      const primaryTextHex = getAccessibleTextOn(baseHex, angles.baseH, false);
+      const mutedTextHex = getAccessibleTextOn(baseHex, angles.baseH, true);
+
+      const textOnBase = getAccessibleTextOn(baseHex, angles.baseH, false);
+      const textOnSec = getAccessibleTextOn(secHex, angles.secH, false);
+      const textOnAcc = getAccessibleTextOn(accHex, angles.accH, false);
+
+      const baseContrast = getContrastRatio(baseHex, primaryTextHex);
+      const mutedContrast = getContrastRatio(baseHex, mutedTextHex);
+
+      return {
+        tone,
+        harmony,
+        angles,
+        base: { hex: baseHex, textHex: textOnBase, role: '60% 背景基底', usage: '簡報大底色、海報背景留白' },
+        secondary: { hex: secHex, textHex: textOnSec, role: '30% 輔助區塊', usage: '數據卡片、圖表基底、區塊底色' },
+        accent: { hex: accHex, textHex: textOnAcc, role: '10% 強調焦點', usage: '行動按鈕、核心數據、重點標籤' },
+        primaryText: { hex: primaryTextHex, contrast: baseContrast, role: '主要文字色', usage: '大標題、核心數據、重點內文' },
+        mutedText: { hex: mutedTextHex, contrast: mutedContrast, role: '次要說明色', usage: '副標題、圖表軸線、註解文字' }
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 3. UI 渲染與互動控制
+     * =========================================================================
+     */
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || `已複製 ${text}`);
+      } catch (err) {
+        showToast('複製失敗，請手動選取色碼');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function initControlPanels() {
+      // 1. PCCS 10 大基礎色相按鈕（色票維持圓形 rounded-full）
+      const hueGrid = document.getElementById('pccsHueGrid');
+      hueGrid.innerHTML = PCCS_HUES.map((item) => `
+        <button type="button" data-hue="${item.hue}"
+          class="hue-chip group flex flex-col items-center justify-center p-2 rounded-none border border-slate-200/80 hover:border-slate-400 transition cursor-pointer bg-white">
+          <span class="w-6 h-6 rounded-full shadow-2xs mb-1 border border-black/10 transition-transform group-hover:scale-110"
+                style="background-color: ${item.preview};"></span>
+          <span class="text-[11px] font-semibold text-slate-700 leading-tight">${item.name}</span>
+        </button>
+      `).join('');
+
+      hueGrid.querySelectorAll('.hue-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.hue = Number(btn.dataset.hue);
+          renderApp();
+        });
+      });
+
+      // 2. PCCS 視覺氛圍按鈕（調性代號與說明預設隱藏）
+      const toneContainer = document.getElementById('toneButtonsContainer');
+      toneContainer.innerHTML = PCCS_TONES.map((tone) => `
+        <button type="button" data-tone="${tone.id}"
+          class="tone-btn w-full text-left p-3 rounded-none border transition cursor-pointer flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-900">${tone.name}</span>
+              <span class="tone-pccs-tag hidden text-[10px] font-mono px-1.5 py-0.5 rounded-none bg-slate-100 text-slate-600">${tone.pccsCode}</span>
+            </div>
+            <p class="tone-pccs-desc hidden text-[11px] text-slate-500 mt-1.5 leading-snug">${tone.desc}</p>
+          </div>
+          <span class="tone-check w-4 h-4 rounded-none border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+            <span class="w-2 h-2 rounded-none bg-slate-900 hidden"></span>
+          </span>
+        </button>
+      `).join('');
+
+      toneContainer.querySelectorAll('.tone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.toneId = btn.dataset.tone;
+          renderApp();
+        });
+      });
+
+      // 3. 調和公式按鈕
+      const harmonyContainer = document.getElementById('harmonyButtonsContainer');
+      harmonyContainer.innerHTML = HARMONY_RULES.map((rule) => `
+        <button type="button" data-harmony="${rule.id}"
+          class="harmony-btn w-full text-left p-3 rounded-none border transition cursor-pointer flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-900">${rule.name}</span>
+          <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-none bg-slate-100 text-slate-600 shrink-0">${rule.formula}</span>
+        </button>
+      `).join('');
+
+      harmonyContainer.querySelectorAll('.harmony-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.harmonyId = btn.dataset.harmony;
+          renderApp();
+        });
+      });
+    }
+
+    // 同步 WCAG 對比檢查器預設組合
+    function applyCheckerPreset(sys) {
+      if (state.checkerPreset === 'base-primary') {
+        state.checkerFg = sys.primaryText.hex;
+        state.checkerBg = sys.base.hex;
+      } else if (state.checkerPreset === 'base-muted') {
+        state.checkerFg = sys.mutedText.hex;
+        state.checkerBg = sys.base.hex;
+      } else if (state.checkerPreset === 'sec-text') {
+        state.checkerFg = sys.secondary.textHex;
+        state.checkerBg = sys.secondary.hex;
+      } else if (state.checkerPreset === 'acc-text') {
+        state.checkerFg = sys.accent.textHex;
+        state.checkerBg = sys.accent.hex;
+      }
+    }
+
+    // 渲染 WCAG 色彩對比檢查器畫面
+    function renderContrastChecker() {
+      const fg = state.checkerFg;
+      const bg = state.checkerBg;
+
+      document.getElementById('checkerFgPicker').value = fg.toLowerCase();
+      document.getElementById('checkerFgHex').value = fg.toUpperCase();
+      document.getElementById('checkerBgPicker').value = bg.toLowerCase();
+      document.getElementById('checkerBgHex').value = bg.toUpperCase();
+
+      // 更新預設快捷鈕樣式
+      document.querySelectorAll('.checker-preset-btn').forEach((btn) => {
+        const active = btn.dataset.checkerPreset === state.checkerPreset;
+        if (active) {
+          btn.className = 'checker-preset-btn px-2.5 py-1 rounded-none text-xs font-semibold border border-amber-700 bg-amber-700 text-white transition cursor-pointer';
+        } else {
+          btn.className = 'checker-preset-btn px-2.5 py-1 rounded-none text-xs font-medium border border-amber-200 bg-amber-50/40 text-amber-900 hover:bg-amber-100/70 transition cursor-pointer';
+        }
+      });
+
+      const ratio = getContrastRatio(fg, bg);
+      const ratioStr = `${ratio.toFixed(2)} : 1`;
+      document.getElementById('checkerRatioScore').textContent = ratioStr;
+
+      const overallBadge = document.getElementById('checkerOverallBadge');
+      const autoFixBtn = document.getElementById('autoFixContrastBtn');
+
+      if (ratio >= 7.0) {
+        overallBadge.textContent = '極佳 (AAA)';
+        overallBadge.className = 'px-2 py-0.5 rounded-none text-xs font-bold bg-emerald-100 text-emerald-800';
+        autoFixBtn.classList.add('hidden');
+      } else if (ratio >= 4.5) {
+        overallBadge.textContent = '良好 (AA)';
+        overallBadge.className = 'px-2 py-0.5 rounded-none text-xs font-bold bg-emerald-100 text-emerald-800';
+        autoFixBtn.classList.add('hidden');
+      } else if (ratio >= 3.0) {
+        overallBadge.textContent = '僅限大標題 (AA Large)';
+        overallBadge.className = 'px-2 py-0.5 rounded-none text-xs font-bold bg-amber-100 text-amber-800';
+        autoFixBtn.classList.remove('hidden');
+      } else {
+        overallBadge.textContent = '對比不足 (Fail)';
+        overallBadge.className = 'px-2 py-0.5 rounded-none text-xs font-bold bg-rose-100 text-rose-800';
+        autoFixBtn.classList.remove('hidden');
+      }
+
+      // 三項細項等級
+      const normalEl = document.getElementById('wcagNormalStatus');
+      if (ratio >= 7.0) {
+        normalEl.textContent = '✓ AAA 通過';
+        normalEl.className = 'font-bold text-emerald-700';
+      } else if (ratio >= 4.5) {
+        normalEl.textContent = '✓ AA 通過';
+        normalEl.className = 'font-bold text-emerald-700';
+      } else {
+        normalEl.textContent = '✕ 未達 4.5:1';
+        normalEl.className = 'font-bold text-rose-600';
+      }
+
+      const largeEl = document.getElementById('wcagLargeStatus');
+      if (ratio >= 4.5) {
+        largeEl.textContent = '✓ AAA 通過';
+        largeEl.className = 'font-bold text-emerald-700';
+      } else if (ratio >= 3.0) {
+        largeEl.textContent = '✓ AA 通過';
+        largeEl.className = 'font-bold text-emerald-700';
+      } else {
+        largeEl.textContent = '✕ 未達 3.0:1';
+        largeEl.className = 'font-bold text-rose-600';
+      }
+
+      const uiEl = document.getElementById('wcagUiStatus');
+      if (ratio >= 3.0) {
+        uiEl.textContent = '✓ AA 通過';
+        uiEl.className = 'font-bold text-emerald-700';
+      } else {
+        uiEl.textContent = '✕ 未達 3.0:1';
+        uiEl.className = 'font-bold text-rose-600';
+      }
+
+      // 模擬畫布渲染
+      const previewBox = document.getElementById('checkerPreviewBox');
+      previewBox.style.backgroundColor = bg;
+      previewBox.style.color = fg;
+      document.getElementById('checkerPreviewCodes').textContent = `${fg.toUpperCase()} on ${bg.toUpperCase()}`;
+    }
+
+    // 主渲染函式
+    function renderApp() {
+      const sys = computeColorSystem();
+
+      // 1. 更新步驟一控制項狀態
+      const hueNameStr = getHueName(state.hue);
+      document.getElementById('hueReadout').textContent = hueNameStr;
+      document.getElementById('hueSlider').value = state.hue;
+      document.getElementById('hueSliderVal').textContent = `${state.hue}°`;
+
+      const pureHueHex = hslToHex(state.hue, 82, 52);
+      document.getElementById('customColorPicker').value = pureHueHex.toLowerCase();
+
+      const hueOrHexInput = document.getElementById('hueOrHexInput');
+      if (document.activeElement !== hueOrHexInput) {
+        hueOrHexInput.value = pureHueHex;
+        hueOrHexInput.classList.remove('border-rose-500');
+        document.getElementById('inputFormatHint').classList.add('hidden');
+      }
+
+      document.querySelectorAll('.hue-chip').forEach((btn) => {
+        const chipHue = Number(btn.dataset.hue);
+        const diff = Math.min(Math.abs(state.hue - chipHue), 360 - Math.abs(state.hue - chipHue));
+        if (diff <= 8) {
+          btn.classList.add('border-slate-900', 'bg-slate-50', 'ring-1', 'ring-slate-900');
+          btn.classList.remove('border-slate-200/80', 'bg-white');
+        } else {
+          btn.classList.remove('border-slate-900', 'bg-slate-50', 'ring-1', 'ring-slate-900');
+          btn.classList.add('border-slate-200/80', 'bg-white');
+        }
+      });
+
+      // 2. 更新步驟二隱藏式 PCCS 調性選單狀態
+      const toneBadgeEl = document.getElementById('toneBadge');
+      toneBadgeEl.textContent = sys.tone.pccsCode.split(' ')[0] + ' 調';
+      toneBadgeEl.classList.toggle('hidden', !state.showPccsToneDetails);
+      document.getElementById('toggleToneLabel').textContent = state.showPccsToneDetails ? '隱藏 PCCS 色彩調性' : '查看 PCCS 色彩調性';
+      document.getElementById('toggleToneChevron').classList.toggle('rotate-180', state.showPccsToneDetails);
+
+      document.querySelectorAll('.tone-btn').forEach((btn) => {
+        const isSelected = btn.dataset.tone === state.toneId;
+        const dot = btn.querySelector('.tone-check span');
+        const pccsTag = btn.querySelector('.tone-pccs-tag');
+        const pccsDesc = btn.querySelector('.tone-pccs-desc');
+
+        if (pccsTag) pccsTag.classList.toggle('hidden', !state.showPccsToneDetails);
+        if (pccsDesc) pccsDesc.classList.toggle('hidden', !state.showPccsToneDetails);
+
+        if (isSelected) {
+          btn.classList.add('border-slate-900', 'bg-slate-50/90', 'ring-1', 'ring-slate-900');
+          btn.classList.remove('border-slate-200/80');
+          dot.classList.remove('hidden');
+        } else {
+          btn.classList.remove('border-slate-900', 'bg-slate-50/90', 'ring-1', 'ring-slate-900');
+          btn.classList.add('border-slate-200/80');
+          dot.classList.add('hidden');
+        }
+      });
+
+      // 3. 更新步驟三調和公式按鈕與下拉式說明
+      document.querySelectorAll('.harmony-btn').forEach((btn) => {
+        const isSelected = btn.dataset.harmony === state.harmonyId;
+        if (isSelected) {
+          btn.classList.add('border-slate-900', 'bg-slate-50/90', 'ring-1', 'ring-slate-900');
+          btn.classList.remove('border-slate-200/80');
+        } else {
+          btn.classList.remove('border-slate-900', 'bg-slate-50/90', 'ring-1', 'ring-slate-900');
+          btn.classList.add('border-slate-200/80');
+        }
+      });
+
+      const harmonyDrawer = document.getElementById('harmonyDropdownDrawer');
+      harmonyDrawer.classList.toggle('hidden', !state.showHarmonyDetails);
+      document.getElementById('toggleHarmonyLabel').textContent = state.showHarmonyDetails ? '收合公式說明' : '展開公式說明';
+      document.getElementById('toggleHarmonyChevron').classList.toggle('rotate-180', state.showHarmonyDetails);
+      document.getElementById('harmonyDrawerTitle').textContent = `${sys.harmony.name} · ${sys.harmony.formula}`;
+      document.getElementById('harmonyDrawerDesc').textContent = sys.harmony.desc;
+
+      // 4. 更新即時預覽區上方的「60% 背景基底明暗切換」按鈕
+      const lightBtn = document.getElementById('lightBaseBtn');
+      const darkBtn = document.getElementById('darkBaseBtn');
+      if (!state.isDarkBase) {
+        lightBtn.className = 'px-2.5 py-1.5 rounded-none text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer bg-white text-slate-900 shadow-2xs';
+        darkBtn.className = 'px-2.5 py-1.5 rounded-none text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900';
+      } else {
+        darkBtn.className = 'px-2.5 py-1.5 rounded-none text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer bg-slate-900 text-white shadow-2xs';
+        lightBtn.className = 'px-2.5 py-1.5 rounded-none text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900';
+      }
+
+      // 5. 更新 60-30-10 比例長條圖
+      const barBase = document.getElementById('ratioBarBase');
+      const barSec = document.getElementById('ratioBarSecondary');
+      const barAcc = document.getElementById('ratioBarAccent');
+
+      barBase.style.backgroundColor = sys.base.hex;
+      barBase.style.color = sys.base.textHex;
+      barSec.style.backgroundColor = sys.secondary.hex;
+      barSec.style.color = sys.secondary.textHex;
+      barAcc.style.backgroundColor = sys.accent.hex;
+      barAcc.style.color = sys.accent.textHex;
+
+      // 6. 渲染 5 張色票卡片
+      const swatches = [
+        {
+          hex: sys.base.hex,
+          textHex: sys.base.textHex,
+          role: sys.base.role,
+          usage: sys.base.usage,
+          badge: '基底色'
+        },
+        {
+          hex: sys.secondary.hex,
+          textHex: sys.secondary.textHex,
+          role: sys.secondary.role,
+          usage: sys.secondary.usage,
+          badge: '輔助色'
+        },
+        {
+          hex: sys.accent.hex,
+          textHex: sys.accent.textHex,
+          role: sys.accent.role,
+          usage: sys.accent.usage,
+          badge: '強調色'
+        },
+        {
+          hex: sys.primaryText.hex,
+          textHex: getAccessibleTextOn(sys.primaryText.hex),
+          role: sys.primaryText.role,
+          usage: sys.primaryText.usage,
+          badge: `對比 ${sys.primaryText.contrast.toFixed(1)}:1`
+        },
+        {
+          hex: sys.mutedText.hex,
+          textHex: getAccessibleTextOn(sys.mutedText.hex),
+          role: sys.mutedText.role,
+          usage: sys.mutedText.usage,
+          badge: `對比 ${sys.mutedText.contrast.toFixed(1)}:1`
+        }
+      ];
+
+      const swatchGrid = document.getElementById('swatchCardsGrid');
+      swatchGrid.innerHTML = swatches.map((sw) => `
+        <button type="button" data-copy-hex="${sw.hex}"
+          class="swatch-card group text-left rounded-none border border-slate-200/90 overflow-hidden bg-white hover:border-slate-900 transition shadow-2xs flex flex-col cursor-pointer">
+          <div class="h-20 w-full p-2.5 flex flex-col justify-between transition-colors duration-300 border-b border-black/5"
+               style="background-color: ${sw.hex}; color: ${sw.textHex};">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-none bg-black/10 backdrop-blur-2xs">${sw.badge}</span>
+              <svg class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="square" stroke-linejoin="miter" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs font-extrabold tracking-wider">${sw.hex}</span>
+          </div>
+          <div class="p-2.5 flex-1 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-900">${sw.role}</div>
+            <div class="text-[11px] text-slate-500 mt-1 leading-snug">${sw.usage}</div>
+          </div>
+        </button>
+      `).join('');
+
+      swatchGrid.querySelectorAll('.swatch-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const hex = card.dataset.copyHex;
+          copyTextToClipboard(hex, `已複製色碼 ${hex}！`);
+        });
+      });
+
+      // 7. 渲染場景 A：商業簡報投影片
+      const slideCanvas = document.getElementById('slideCanvas');
+      slideCanvas.style.backgroundColor = sys.base.hex;
+      slideCanvas.style.color = sys.primaryText.hex;
+
+      document.getElementById('slideDecorCircle').style.backgroundColor = sys.secondary.hex;
+
+      const slideBadge = document.getElementById('slideBadge');
+      slideBadge.style.backgroundColor = sys.accent.hex;
+      slideBadge.style.color = sys.accent.textHex;
+
+      document.getElementById('slidePageNum').style.color = sys.mutedText.hex;
+      document.getElementById('slideTitle').style.color = sys.primaryText.hex;
+      document.getElementById('slideSubtitle').style.color = sys.mutedText.hex;
+
+      const slideCard1 = document.getElementById('slideCard1');
+      slideCard1.style.backgroundColor = sys.secondary.hex;
+      slideCard1.style.color = sys.secondary.textHex;
+
+      const slideAccentPill = document.getElementById('slideAccentPill');
+      slideAccentPill.style.backgroundColor = sys.accent.hex;
+      slideAccentPill.style.color = sys.accent.textHex;
+
+      const slideCard2 = document.getElementById('slideCard2');
+      slideCard2.style.backgroundColor = sys.secondary.hex;
+      slideCard2.style.color = sys.secondary.textHex;
+
+      // 長條圖配色：Q1-Q3 使用次要文字半透明，Q4 使用 10% 強調色突顯
+      ['bar1', 'bar2', 'bar3'].forEach((id, idx) => {
+        const bar = document.getElementById(id);
+        bar.style.backgroundColor = sys.secondary.textHex;
+        bar.style.opacity = (0.28 + idx * 0.14).toFixed(2);
+      });
+      const bar4 = document.getElementById('bar4');
+      bar4.style.backgroundColor = sys.accent.hex;
+      bar4.style.opacity = '1';
+
+      document.getElementById('slideDot').style.backgroundColor = sys.accent.hex;
+      document.getElementById('slideFooterText').style.color = sys.primaryText.hex;
+
+      const slideCtaBtn = document.getElementById('slideCtaBtn');
+      slideCtaBtn.style.backgroundColor = sys.accent.hex;
+      slideCtaBtn.style.color = sys.accent.textHex;
+
+      // 8. 渲染場景 B：行銷活動海報
+      const posterCanvas = document.getElementById('posterCanvas');
+      posterCanvas.style.backgroundColor = sys.base.hex;
+      posterCanvas.style.color = sys.primaryText.hex;
+
+      const posterDateBadge = document.getElementById('posterDateBadge');
+      posterDateBadge.style.backgroundColor = sys.secondary.hex;
+      posterDateBadge.style.color = sys.secondary.textHex;
+
+      document.getElementById('posterEdition').style.color = sys.mutedText.hex;
+
+      const posterGeoMain = document.getElementById('posterGeoMain');
+      posterGeoMain.style.backgroundColor = sys.secondary.hex;
+      posterGeoMain.style.color = sys.secondary.textHex;
+
+      const posterGeoAccent = document.getElementById('posterGeoAccent');
+      posterGeoAccent.style.backgroundColor = sys.accent.hex;
+      posterGeoAccent.style.color = sys.accent.textHex;
+
+      document.getElementById('posterHeadline').style.color = sys.primaryText.hex;
+      document.getElementById('posterSubline').style.color = sys.mutedText.hex;
+
+      const posterFooterBox = document.getElementById('posterFooterBox');
+      posterFooterBox.style.backgroundColor = sys.secondary.hex;
+      posterFooterBox.style.color = sys.secondary.textHex;
+
+      const posterCta = document.getElementById('posterCta');
+      posterCta.style.backgroundColor = sys.accent.hex;
+      posterCta.style.color = sys.accent.textHex;
+
+      // 9. 更新 WCAG 對比檢查器（若目前為預設連動模式則自動跟隨色票更新）
+      if (state.checkerPreset !== 'custom') {
+        applyCheckerPreset(sys);
+      }
+      renderContrastChecker();
+
+      // 10. 更新理論小百科動態解說
+      document.getElementById('theoryToneExplain').textContent = sys.tone.theoryNote;
+      document.getElementById('theoryHarmonyExplain').textContent = sys.harmony.theoryNote;
+    }
+
+    /**
+     * =========================================================================
+     * 4. 綁定使用者互動事件
+     * =========================================================================
+     */
+
+    function bindEvents() {
+      // 色相滑桿
+      document.getElementById('hueSlider').addEventListener('input', (e) => {
+        state.hue = Number(e.target.value);
+        renderApp();
+      });
+
+      // 自訂取色器
+      document.getElementById('customColorPicker').addEventListener('input', (e) => {
+        state.hue = hexToHue(e.target.value);
+        renderApp();
+      });
+
+      // HEX 或色相角度輸入框
+      const hueOrHexInput = document.getElementById('hueOrHexInput');
+      const inputFormatHint = document.getElementById('inputFormatHint');
+
+      hueOrHexInput.addEventListener('input', (e) => {
+        const raw = e.target.value.trim();
+        if (!raw) {
+          hueOrHexInput.classList.remove('border-rose-500');
+          inputFormatHint.classList.add('hidden');
+          return;
+        }
+
+        // 1. 嘗試解析純數字或度數 (0 - 360)
+        const degMatch = raw.match(/^(\d{1,3})\s*°?$/);
+        if (degMatch) {
+          const deg = Number(degMatch[1]);
+          if (deg >= 0 && deg <= 360) {
+            state.hue = deg % 360;
+            hueOrHexInput.classList.remove('border-rose-500');
+            inputFormatHint.classList.add('hidden');
+            renderApp();
+            return;
+          }
+        }
+
+        // 2. 嘗試解析 HEX 色碼 (#RRGGBB 或 RRGGBB)
+        const hexClean = raw.startsWith('#') ? raw : `#${raw}`;
+        if (/^#[0-9A-Fa-f]{6}$/.test(hexClean)) {
+          state.hue = hexToHue(hexClean);
+          hueOrHexInput.classList.remove('border-rose-500');
+          inputFormatHint.classList.add('hidden');
+          renderApp();
+          return;
+        }
+
+        // 尚未輸入完成時顯示微提示
+        hueOrHexInput.classList.add('border-rose-500');
+        inputFormatHint.classList.remove('hidden');
+      });
+
+      hueOrHexInput.addEventListener('blur', () => {
+        hueOrHexInput.classList.remove('border-rose-500');
+        inputFormatHint.classList.add('hidden');
+        renderApp();
+      });
+
+      // 隱藏式 PCCS 色彩調性選單切換
+      document.getElementById('togglePccsToneInfoBtn').addEventListener('click', (e) => {
+        state.showPccsToneDetails = !state.showPccsToneDetails;
+        e.currentTarget.setAttribute('aria-expanded', String(state.showPccsToneDetails));
+        renderApp();
+      });
+
+      // 調和公式下拉式說明選單切換
+      document.getElementById('toggleHarmonyDescBtn').addEventListener('click', (e) => {
+        state.showHarmonyDetails = !state.showHarmonyDetails;
+        e.currentTarget.setAttribute('aria-expanded', String(state.showHarmonyDetails));
+        renderApp();
+      });
+
+      // 60% 背景基底明暗切換
+      document.getElementById('lightBaseBtn').addEventListener('click', () => {
+        state.isDarkBase = false;
+        renderApp();
+      });
+      document.getElementById('darkBaseBtn').addEventListener('click', () => {
+        state.isDarkBase = true;
+        renderApp();
+      });
+
+      // 預覽場景切換
+      const viewBothBtn = document.getElementById('viewBothBtn');
+      const viewSlideBtn = document.getElementById('viewSlideBtn');
+      const viewPosterBtn = document.getElementById('viewPosterBtn');
+      const slideWrapper = document.getElementById('slidePreviewWrapper');
+      const posterWrapper = document.getElementById('posterPreviewWrapper');
+
+      function updatePreviewLayout(mode) {
+        state.previewMode = mode;
+        const activeCls = 'px-2.5 py-1.5 rounded-none text-xs font-semibold transition cursor-pointer bg-white text-slate-900 shadow-2xs';
+        const inactiveCls = 'px-2.5 py-1.5 rounded-none text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+
+        viewBothBtn.className = mode === 'both' ? activeCls : inactiveCls;
+        viewSlideBtn.className = mode === 'slide' ? activeCls : inactiveCls;
+        viewPosterBtn.className = mode === 'poster' ? activeCls : inactiveCls;
+
+        if (mode === 'both') {
+          slideWrapper.classList.remove('hidden', 'xl:col-span-12');
+          slideWrapper.classList.add('xl:col-span-7');
+          posterWrapper.classList.remove('hidden', 'xl:col-span-12');
+          posterWrapper.classList.add('xl:col-span-5');
+        } else if (mode === 'slide') {
+          slideWrapper.classList.remove('hidden', 'xl:col-span-7');
+          slideWrapper.classList.add('xl:col-span-12');
+          posterWrapper.classList.add('hidden');
+        } else if (mode === 'poster') {
+          posterWrapper.classList.remove('hidden', 'xl:col-span-5');
+          posterWrapper.classList.add('xl:col-span-12');
+          slideWrapper.classList.add('hidden');
+        }
+      }
+
+      viewBothBtn.addEventListener('click', () => updatePreviewLayout('both'));
+      viewSlideBtn.addEventListener('click', () => updatePreviewLayout('slide'));
+      viewPosterBtn.addEventListener('click', () => updatePreviewLayout('poster'));
+
+      // WCAG 對比檢查器快捷連動鈕
+      document.querySelectorAll('.checker-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.checkerPreset = btn.dataset.checkerPreset;
+          const sys = computeColorSystem();
+          applyCheckerPreset(sys);
+          renderContrastChecker();
+        });
+      });
+
+      // 對比檢查器取色器與 HEX 手動輸入
+      document.getElementById('checkerFgPicker').addEventListener('input', (e) => {
+        state.checkerPreset = 'custom';
+        state.checkerFg = e.target.value.toUpperCase();
+        renderContrastChecker();
+      });
+      document.getElementById('checkerBgPicker').addEventListener('input', (e) => {
+        state.checkerPreset = 'custom';
+        state.checkerBg = e.target.value.toUpperCase();
+        renderContrastChecker();
+      });
+
+      document.getElementById('checkerFgHex').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        const hex = val.startsWith('#') ? val : `#${val}`;
+        if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+          state.checkerPreset = 'custom';
+          state.checkerFg = hex.toUpperCase();
+          renderContrastChecker();
+        }
+      });
+
+      document.getElementById('checkerBgHex').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        const hex = val.startsWith('#') ? val : `#${val}`;
+        if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+          state.checkerPreset = 'custom';
+          state.checkerBg = hex.toUpperCase();
+          renderContrastChecker();
+        }
+      });
+
+      // 對調前景與背景色
+      document.getElementById('swapCheckerColorsBtn').addEventListener('click', () => {
+        state.checkerPreset = 'custom';
+        const temp = state.checkerFg;
+        state.checkerFg = state.checkerBg;
+        state.checkerBg = temp;
+        renderContrastChecker();
+      });
+
+      // 一鍵自動修正文字明度至 WCAG AA (≥ 4.5:1)
+      document.getElementById('autoFixContrastBtn').addEventListener('click', () => {
+        const fgRgb = hexToRgb(state.checkerFg);
+        if (!fgRgb) return;
+        const { h, s } = rgbToHsl(fgRgb.r, fgRgb.g, fgRgb.b);
+        const bgLum = getRelativeLuminance(state.checkerBg);
+        const step = bgLum > 0.35 ? -4 : 4;
+        let l = bgLum > 0.35 ? 45 : 55;
+
+        for (let i = 0; i < 25; i++) {
+          l = Math.max(4, Math.min(98, l + step));
+          const candidate = hslToHex(h, Math.min(s, 35), l);
+          if (getContrastRatio(candidate, state.checkerBg) >= 4.6) {
+            state.checkerPreset = 'custom';
+            state.checkerFg = candidate;
+            renderContrastChecker();
+            showToast(`已自動微調文字明度至 ${candidate}（符合 WCAG AA）`);
+            return;
+          }
+        }
+      });
+
+      // 理論小百科展開/收合
+      document.getElementById('theoryToggleBtn').addEventListener('click', () => {
+        const content = document.getElementById('theoryContent');
+        const chevron = document.getElementById('theoryChevron');
+        content.classList.toggle('hidden');
+        chevron.classList.toggle('rotate-180');
+      });
+
+      // 靈感隨機組合
+      document.getElementById('randomPresetBtn').addEventListener('click', () => {
+        const randHue = PCCS_HUES[Math.floor(Math.random() * PCCS_HUES.length)].hue;
+        const randTone = PCCS_TONES[Math.floor(Math.random() * PCCS_TONES.length)].id;
+        const randHarmony = HARMONY_RULES[Math.floor(Math.random() * HARMONY_RULES.length)].id;
+        state.hue = randHue;
+        state.toneId = randTone;
+        state.harmonyId = randHarmony;
+        state.checkerPreset = 'base-primary';
+        renderApp();
+        showToast('已套用新的理論配色靈感組合！');
+      });
+
+      // 複製全套 CSS 變數與色票清單
+      document.getElementById('copyAllCssBtn').addEventListener('click', () => {
+        const sys = computeColorSystem();
+        const cssOutput = `/* PCCS × 60-30-10 理論配色系統 (${sys.tone.name} / ${sys.harmony.name}) */
+:root {
+  --color-base-60: ${sys.base.hex};         /* 60% 背景基底 */
+  --color-secondary-30: ${sys.secondary.hex}; /* 30% 輔助區塊 */
+  --color-accent-10: ${sys.accent.hex};       /* 10% 強調焦點 */
+  --color-text-primary: ${sys.primaryText.hex}; /* 主要文字 (WCAG ${sys.primaryText.contrast.toFixed(2)}:1) */
+  --color-text-muted: ${sys.mutedText.hex};     /* 次要說明 (WCAG ${sys.mutedText.contrast.toFixed(2)}:1) */
+}`;
+        copyTextToClipboard(cssOutput, '已複製全套 60-30-10 CSS 變數色碼！');
+      });
+    }
+
+    // 頁面載入完成後啟動系統
+    window.addEventListener('DOMContentLoaded', () => {
+      initControlPanels();
+      bindEvents();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
